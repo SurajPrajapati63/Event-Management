@@ -172,7 +172,7 @@ export function DashboardHomePage() {
                       <Link
                         to={`/dashboard/events/${ev._id}`}
                         title={ev.name}
-                        className="truncate max-w-full font-semibold text-slate-900 hover:text-indigo-600 dark:text-white py-1"
+                        className="inline-flex min-h-[40px] sm:min-h-0 items-center truncate max-w-full font-semibold text-slate-900 hover:text-indigo-600 dark:text-white py-1"
                       >
                         {ev.name}
                       </Link>
@@ -195,7 +195,7 @@ export function DashboardHomePage() {
                         <ExternalLink className="h-4 w-4" />
                       </Link>
                     )}
-                    <Link to={`/dashboard/events/${ev._id}`}>
+                    <Link to={`/dashboard/events/${ev._id}`} className="inline-flex">
                       <Button size="sm" variant="outline">
                         Manage
                       </Button>

@@ -115,7 +115,12 @@ export function EventManagePage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <a href={`/dashboard/events/${event._id}/preview`} target="_blank" rel="noreferrer">
+          <a
+            href={`/dashboard/events/${event._id}/preview`}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex"
+          >
             <Button size="sm" variant="outline">
               <ExternalLink className="h-3.5 w-3.5" />
               Preview
@@ -267,7 +272,7 @@ export function EventManagePage() {
                     Copy
                   </Button>
                   {event.status === 'published' && !event.isTakenDown && (
-                    <a href={publicUrl} target="_blank" rel="noreferrer" className="flex-1">
+                    <a href={publicUrl} target="_blank" rel="noreferrer" className="inline-flex flex-1">
                       <Button size="sm" className="w-full">
                         <ExternalLink className="h-3.5 w-3.5" />
                         Open

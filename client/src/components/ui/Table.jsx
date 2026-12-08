@@ -66,7 +66,7 @@ export function Table({ columns = [], data = [], keyField = '_id', onRowClick, e
           >
             {columns.map((col) => (
               <div key={col.key} className="flex items-start justify-between gap-3 text-sm">
-                <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                <span className="text-xs font-medium text-slate-600 dark:text-slate-300">
                   {col.header}
                 </span>
                 <span className="text-right text-slate-800 dark:text-slate-100">

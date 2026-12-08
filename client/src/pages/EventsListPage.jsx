@@ -174,9 +174,9 @@ export function EventsListPage() {
                   <Link
                     to={`/dashboard/events/${ev._id}`}
                     title={ev.name}
-                    className="block py-1 text-base font-semibold text-slate-900 hover:text-indigo-600 dark:text-white truncate"
+                    className="flex min-h-[40px] sm:min-h-0 items-center py-1 text-base font-semibold text-slate-900 hover:text-indigo-600 dark:text-white"
                   >
-                    {ev.name}
+                    <span className="truncate">{ev.name}</span>
                   </Link>
                   <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300">
                     {formatDate(ev.date)} &bull; {ev.startTime}–{ev.endTime} UTC &bull;{' '}
@@ -224,7 +224,7 @@ export function EventsListPage() {
                       )}
                     </div>
 
-                    <Link to={`/dashboard/events/${ev._id}`}>
+                    <Link to={`/dashboard/events/${ev._id}`} className="inline-flex">
                       <Button size="sm" variant="outline">
                         <Settings className="h-3.5 w-3.5" />
                         Manage

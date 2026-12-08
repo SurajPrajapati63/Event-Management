@@ -47,7 +47,7 @@ export function EventPreviewPage() {
             Authenticated Draft Preview &mdash; Status: <strong className="uppercase">{data.event.status}</strong>
           </span>
         </div>
-        <Link to={`/dashboard/events/${id}`}>
+        <Link to={`/dashboard/events/${id}`} className="inline-flex">
           <Button size="sm" variant="outline">
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to Event
