@@ -13,6 +13,14 @@ import {
   uploadEventMedia,
 } from '../controllers/eventController.js';
 import {
+  cancelEventRegistration,
+  exportEventRegistrationsCsv,
+  getEventRegistrationDetail,
+  getEventStats,
+  listEventRegistrations,
+  resendRegistrationEmail,
+} from '../controllers/participantController.js';
+import {
   createTicket,
   deleteTicket,
   listTickets,
@@ -92,5 +100,17 @@ router.patch(
   updateTicket
 );
 router.delete('/:id/tickets/:ticketId', requireEventOwnership, deleteTicket);
+
+// Event stats & participant management (export must precede :regId)
+router.get('/:id/stats', requireEventOwnership, getEventStats);
+router.get('/:id/registrations/export', requireEventOwnership, exportEventRegistrationsCsv);
+router.get('/:id/registrations', requireEventOwnership, listEventRegistrations);
+router.get('/:id/registrations/:regId', requireEventOwnership, getEventRegistrationDetail);
+router.patch('/:id/registrations/:regId/cancel', requireEventOwnership, cancelEventRegistration);
+router.post(
+  '/:id/registrations/:regId/resend-email',
+  requireEventOwnership,
+  resendRegistrationEmail
+);
 
 export default router;
