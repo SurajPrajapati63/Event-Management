@@ -9,6 +9,7 @@ import mongoose from 'mongoose';
 import { env } from './config/env.js';
 import { errorHandler, notFoundHandler } from './middleware/error.js';
 import { apiLimiter } from './middleware/rateLimit.js';
+import adminRoutes from './routes/adminRoutes.js';
 import authRoutes from './routes/authRoutes.js';
 import dashboardRoutes from './routes/dashboardRoutes.js';
 import eventRoutes from './routes/eventRoutes.js';
@@ -72,6 +73,7 @@ export function createApp() {
   app.use('/api/v1/dashboard', dashboardRoutes);
   app.use('/api/v1/events', eventRoutes);
   app.use('/api/v1/public', publicRoutes);
+  app.use('/api/v1/admin', adminRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

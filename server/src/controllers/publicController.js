@@ -2,6 +2,7 @@ import { Event } from '../models/Event.js';
 import { Registration } from '../models/Registration.js';
 import { TicketCategory } from '../models/TicketCategory.js';
 import { registerForEvent } from '../services/registrationService.js';
+import { streamTicketPdf } from '../services/ticketPdfService.js';
 import { deleteAsset, uploadImage } from '../services/uploadService.js';
 import { ApiError } from '../utils/ApiError.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
@@ -177,4 +178,19 @@ export const getPublicRegistration = asyncHandler(async (req, res) => {
     },
     message: 'Registration confirmation loaded',
   });
+});
+
+export const downloadPublicTicketPdf = asyncHandler(async (req, res) => {
+  const regCode = String(req.params.registrationId || '').toUpperCase().trim();
+
+  const registration = await Registration.findOne({ registrationId: regCode })
+    .populate('event', 'name slug date startTime endTime mode venue onlineLink isTakenDown')
+    .populate('ticketCategory', 'name')
+    .lean();
+
+  if (!registration || !registration.event || registration.event.isTakenDown) {
+    throw new ApiError(404, 'Registration ticket not found');
+  }
+
+  await streamTicketPdf({ res, registration });
 });

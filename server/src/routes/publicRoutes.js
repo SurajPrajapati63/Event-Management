@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import {
+  downloadPublicTicketPdf,
   getPublicEventBySlug,
   getPublicRegistration,
   registerPublicEvent,
@@ -17,5 +18,6 @@ router.post(
   registerPublicEvent
 );
 router.get('/registrations/:registrationId', getPublicRegistration);
+router.get('/registrations/:registrationId/ticket', downloadPublicTicketPdf);
 
 export default router;
