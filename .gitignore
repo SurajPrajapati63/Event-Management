@@ -24,3 +24,6 @@ npm-debug.log*
 .DS_Store
 Thumbs.db
 coverage/
+
+# Audit screenshots (keep scripts & reports)
+client/ui-audit/**/*.png
