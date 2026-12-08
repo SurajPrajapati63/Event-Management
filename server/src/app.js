@@ -10,6 +10,7 @@ import { env } from './config/env.js';
 import { errorHandler, notFoundHandler } from './middleware/error.js';
 import { apiLimiter } from './middleware/rateLimit.js';
 import authRoutes from './routes/authRoutes.js';
+import eventRoutes from './routes/eventRoutes.js';
 import { sendSuccess } from './utils/constants.js';
 
 export function createApp() {
@@ -66,6 +67,7 @@ export function createApp() {
 
   app.use('/api/v1', apiLimiter);
   app.use('/api/v1/auth', authRoutes);
+  app.use('/api/v1/events', eventRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

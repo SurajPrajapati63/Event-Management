@@ -77,3 +77,26 @@ export const uploadBannerMiddleware = createImageUploadMiddleware({
   maxBytes: UPLOAD_LIMITS.BANNER_MAX_BYTES,
   fieldName: 'banner',
 });
+
+export const uploadEventMediaMiddleware = multer({
+  storage: multer.memoryStorage(),
+  limits: {
+    fileSize: UPLOAD_LIMITS.BANNER_MAX_BYTES,
+    files: 1,
+  },
+  fileFilter(_req, file, cb) {
+    if (!UPLOAD_LIMITS.ALLOWED_IMAGE_MIMES.includes(file.mimetype)) {
+      return cb(
+        new ApiError(400, 'Only JPEG, PNG, WebP, or GIF image files are allowed', [
+          { field: file.fieldname, message: 'Unsupported image MIME type' },
+        ])
+      );
+    }
+    return cb(null, true);
+  },
+}).fields([
+  { name: 'banner', maxCount: 1 },
+  { name: 'logo', maxCount: 1 },
+  { name: 'gallery', maxCount: 1 },
+  { name: 'sectionImage', maxCount: 1 },
+]);
