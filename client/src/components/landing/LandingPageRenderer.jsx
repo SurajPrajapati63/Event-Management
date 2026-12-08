@@ -96,14 +96,14 @@ function FaqAccordion({ items = [], primaryColor }) {
   );
 }
 
-function SectionBlock({ section, event, theme, isDarkSurface }) {
+function SectionBlock({ section, event, theme, isDarkSurface, isPreview = false }) {
   const c = section.content || {};
   const btnRadius = getButtonRadius(theme.buttonStyle);
   const btnTextColor = getContrastTextColor(theme.primaryColor);
   const headingClass = isDarkSurface ? 'text-white' : 'text-slate-900';
 
   return (
-    <section className="py-8 sm:py-10" aria-labelledby={`sec-${section.id}`}>
+    <section className="py-6 sm:py-8" aria-labelledby={`sec-${section.id}`}>
       <div className="mb-5 flex items-center gap-3">
         <span
           className="h-6 w-1.5 rounded-full"
@@ -155,17 +155,18 @@ function SectionBlock({ section, event, theme, isDarkSurface }) {
       )}
 
       {section.type === 'speakers' && (
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className={`grid gap-4 sm:grid-cols-2 ${isPreview ? '' : 'lg:grid-cols-3'}`}>
           {(c.items || []).map((sp, idx) => (
             <div
               key={idx}
-              className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs flex flex-col"
+              className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs flex flex-col min-w-0"
             >
-              <div className="flex items-center gap-3.5">
+              <div className="flex items-center gap-3.5 min-w-0">
                 {sp.photo ? (
                   <img
                     src={resolveMediaUrl(sp.photo)}
                     alt={sp.name}
+                    loading="lazy"
                     className="h-14 w-14 rounded-full object-cover border border-slate-200 shrink-0"
                   />
                 ) : (
@@ -179,12 +180,12 @@ function SectionBlock({ section, event, theme, isDarkSurface }) {
                     {(sp.name || 'S').slice(0, 2).toUpperCase()}
                   </div>
                 )}
-                <div className="min-w-0">
-                  <h3 className="font-semibold text-slate-900 truncate">{sp.name}</h3>
-                  {sp.role && <p className="text-xs text-slate-500 truncate">{sp.role}</p>}
+                <div className="min-w-0 flex-1">
+                  <h3 className="font-semibold text-slate-900 truncate" title={sp.name}>{sp.name}</h3>
+                  {sp.role && <p className="text-xs text-slate-600 truncate" title={sp.role}>{sp.role}</p>}
                 </div>
               </div>
-              {sp.bio && <p className="mt-3 text-sm text-slate-600 leading-relaxed">{sp.bio}</p>}
+              {sp.bio && <p className="mt-3 text-sm text-slate-700 leading-relaxed">{sp.bio}</p>}
             </div>
           ))}
         </div>
@@ -242,7 +243,7 @@ function SectionBlock({ section, event, theme, isDarkSurface }) {
                     href={event.venue.mapLink}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold hover:underline"
+                    className="mt-1 inline-flex min-h-[40px] sm:min-h-0 items-center gap-1.5 text-sm font-semibold hover:underline"
                     style={{ color: theme.primaryColor }}
                   >
                     Open in Maps
@@ -295,7 +296,7 @@ function SectionBlock({ section, event, theme, isDarkSurface }) {
             {(c.email || event?.contact?.email || event?.organizer?.email) && (
               <a
                 href={`mailto:${c.email || event?.contact?.email || event?.organizer?.email}`}
-                className="inline-flex items-center gap-2 hover:underline"
+                className="inline-flex min-h-[40px] sm:min-h-0 items-center gap-2 hover:underline"
               >
                 <Mail className="h-4 w-4" style={{ color: theme.primaryColor }} />
                 {c.email || event?.contact?.email || event?.organizer?.email}
@@ -388,7 +389,7 @@ export function LandingPageRenderer({
               <span>{organization?.name || event?.organizer?.name}</span>
               {event?.category && <span>&bull; {event.category}</span>}
             </div>
-            <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+            <h1 className="mt-4 text-[clamp(1.75rem,4.5vw,3rem)] font-bold tracking-tight text-slate-900 break-words">
               {heroTitle}
             </h1>
             {heroSub && (
@@ -449,7 +450,7 @@ export function LandingPageRenderer({
                 Hosted by {organization.name}
               </span>
             )}
-            <h1 className="mt-5 text-4xl font-extrabold tracking-tight sm:text-6xl">{heroTitle}</h1>
+            <h1 className="mt-5 text-[clamp(1.85rem,4.5vw,3.35rem)] font-extrabold tracking-tight break-words">{heroTitle}</h1>
             {heroSub && (
               <p className="mx-auto mt-5 max-w-2xl text-base text-white/90 sm:text-lg">{heroSub}</p>
             )}
@@ -511,7 +512,7 @@ export function LandingPageRenderer({
             )}
           </div>
 
-          <h1 className="mt-5 max-w-3xl text-3xl font-bold tracking-tight sm:text-5xl">
+          <h1 className="mt-5 max-w-3xl text-[clamp(1.75rem,4.5vw,3rem)] font-bold tracking-tight break-words">
             {heroTitle}
           </h1>
           {heroSub && (
@@ -535,11 +536,11 @@ export function LandingPageRenderer({
             </span>
           </div>
 
-          <div className="mt-8">
+          <div className="mt-7">
             <button
               type="button"
               onClick={onRegisterClick}
-              className={`px-6 py-3 text-sm font-semibold shadow-lg transition-transform hover:-translate-y-0.5 ${btnRadius}`}
+              className={`min-h-[44px] px-6 py-3 text-sm font-semibold shadow-lg transition-transform hover:-translate-y-0.5 ${btnRadius}`}
               style={{ backgroundColor: theme.primaryColor, color: primaryBtnText }}
             >
               {ctaText}
@@ -562,7 +563,7 @@ export function LandingPageRenderer({
 
       <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
         {highlights.length > 0 && (
-          <div className="mb-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className={`mb-6 grid gap-3 sm:grid-cols-2 ${isPreview ? '' : 'lg:grid-cols-3'}`}>
             {highlights.map((item, idx) => (
               <div
                 key={idx}
@@ -582,6 +583,7 @@ export function LandingPageRenderer({
             event={event}
             theme={theme}
             isDarkSurface={isDarkBg}
+            isPreview={isPreview}
           />
         ))}
 

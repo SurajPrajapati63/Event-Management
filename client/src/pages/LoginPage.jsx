@@ -48,15 +48,18 @@ export function LoginPage() {
 
   return (
     <div className="flex min-h-screen flex-col justify-center bg-slate-50 px-4 py-12 sm:px-6">
-      <div className="mx-auto w-full max-w-md space-y-6">
+      <div className="mx-auto w-full max-w-md space-y-5">
         <div className="text-center">
-          <Link to="/" className="inline-flex items-center gap-2 font-bold text-xl text-slate-900">
+          <Link
+            to="/"
+            className="inline-flex min-h-[44px] items-center gap-2 font-bold text-xl text-slate-900"
+          >
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white text-sm font-bold">
               E
             </span>
             EventHub
           </Link>
-          <h1 className="mt-4 text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="mt-3 text-2xl font-bold tracking-tight text-slate-900">
             Sign in to your organization
           </h1>
           <p className="mt-1 text-sm text-slate-600">
@@ -103,7 +106,7 @@ export function LoginPage() {
                   type="button"
                   onClick={() => setShowPassword((s) => !s)}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  className="text-slate-400 hover:text-slate-600"
+                  className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-slate-500 hover:text-slate-700"
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
@@ -118,9 +121,12 @@ export function LoginPage() {
           </form>
         </Card>
 
-        <p className="text-center text-sm text-slate-600">
+        <p className="text-center text-sm text-slate-700">
           New to EventHub?{' '}
-          <Link to="/signup" className="font-semibold text-indigo-600 hover:text-indigo-700">
+          <Link
+            to="/signup"
+            className="inline-flex min-h-[40px] items-center font-semibold text-indigo-600 hover:text-indigo-700 px-1"
+          >
             Create an organization account
           </Link>
         </p>

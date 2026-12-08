@@ -181,14 +181,14 @@ export function PublicEventPage() {
 
                 <div className="mt-4 space-y-1.5">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-medium text-slate-600">
+                    <span className="font-medium text-slate-700">
                       {soldOut
                         ? 'Sold Out'
                         : t.remainingSeats <= 5
                         ? `Only ${t.remainingSeats} left!`
                         : `${t.remainingSeats} seats left`}
                     </span>
-                    <span className="text-slate-400">{t.quantity} total</span>
+                    <span className="text-slate-600">{t.quantity} total</span>
                   </div>
                   <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
                     <div
@@ -240,7 +240,7 @@ export function PublicEventPage() {
   );
 
   return (
-    <div className="min-h-screen pb-20 md:pb-0">
+    <div className="min-h-dvh pb-24 md:pb-0">
       <Helmet>
         <title>{event.name} | EventHub</title>
         <meta
@@ -264,7 +264,7 @@ export function PublicEventPage() {
       />
 
       {/* Sticky mobile CTA */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 p-3 backdrop-blur-md md:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 px-3 pt-2.5 pb-safe backdrop-blur-md md:hidden">
         <Button
           onClick={scrollToRegister}
           style={{ backgroundColor: primaryColor }}
