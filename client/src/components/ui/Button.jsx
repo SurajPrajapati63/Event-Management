@@ -9,15 +9,15 @@ const VARIANT_CLASSES = {
   outline:
     'bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 dark:bg-slate-900 dark:text-slate-200 dark:border-slate-700 dark:hover:bg-slate-800',
   ghost:
-    'bg-transparent text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 border border-transparent',
+    'bg-transparent text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800 border border-transparent',
   danger:
     'bg-rose-600 text-white hover:bg-rose-700 active:bg-rose-800 shadow-sm border border-transparent',
 };
 
 const SIZE_CLASSES = {
-  sm: 'h-8 px-3 text-xs rounded-lg gap-1.5',
-  md: 'h-10 px-4 text-sm rounded-xl gap-2',
-  lg: 'h-11 px-5 text-base rounded-xl gap-2',
+  sm: 'min-h-[40px] sm:min-h-[34px] sm:h-8 px-3 text-xs rounded-lg gap-1.5',
+  md: 'min-h-[44px] sm:min-h-[40px] sm:h-10 px-4 text-sm rounded-xl gap-2',
+  lg: 'min-h-[46px] sm:min-h-[44px] px-5 text-base rounded-xl gap-2',
 };
 
 export function Button({
@@ -42,7 +42,7 @@ export function Button({
       )}
       {...props}
     >
-      {loading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+      {loading && <Loader2 className="h-4 w-4 animate-spin shrink-0" aria-hidden="true" />}
       {children}
     </button>
   );

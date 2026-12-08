@@ -1,25 +1,34 @@
 import { forwardRef, useId } from 'react';
+import { AlertCircle } from 'lucide-react';
 import { cn } from '../../lib/utils';
 
 function FieldWrapper({ id, label, required, hint, error, children, className = '' }) {
   return (
-    <div className={cn('space-y-1.5', className)}>
+    <div className={cn('space-y-1.5 min-w-0', className)}>
       {label && (
         <label
           htmlFor={id}
           className="block text-sm font-medium text-slate-700 dark:text-slate-200"
         >
           {label}
-          {required && <span className="ml-1 text-rose-500" aria-hidden="true">*</span>}
+          {required && (
+            <span className="ml-1 text-rose-600 dark:text-rose-400" aria-hidden="true">
+              *
+            </span>
+          )}
         </label>
       )}
       {children}
       {hint && !error && (
-        <p className="text-xs text-slate-500 dark:text-slate-400">{hint}</p>
+        <p className="text-xs text-slate-600 dark:text-slate-300">{hint}</p>
       )}
       {error && (
-        <p role="alert" className="text-xs font-medium text-rose-600 dark:text-rose-400">
-          {error}
+        <p
+          role="alert"
+          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-rose-700 dark:text-rose-400"
+        >
+          <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <span>{error}</span>
         </p>
       )}
     </div>
@@ -27,7 +36,7 @@ function FieldWrapper({ id, label, required, hint, error, children, className = 
 }
 
 const baseControlClasses =
-  'w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500';
+  'w-full min-h-[44px] rounded-xl border bg-white px-3.5 py-2 text-base sm:text-sm text-slate-900 placeholder:text-slate-500 transition-colors dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-400';
 
 export const Input = forwardRef(function Input(
   { label, required, hint, error, className = '', id: providedId, rightElement, ...props },
@@ -48,13 +57,13 @@ export const Input = forwardRef(function Input(
             error
               ? 'border-rose-400 focus:border-rose-500'
               : 'border-slate-300 dark:border-slate-700 focus:border-indigo-500',
-            rightElement && 'pr-10',
+            rightElement && 'pr-12',
             className
           )}
           {...props}
         />
         {rightElement && (
-          <div className="absolute inset-y-0 right-0 flex items-center pr-3">{rightElement}</div>
+          <div className="absolute inset-y-0 right-0 flex items-center pr-1.5">{rightElement}</div>
         )}
       </div>
     </FieldWrapper>
@@ -62,7 +71,7 @@ export const Input = forwardRef(function Input(
 });
 
 export const Textarea = forwardRef(function Textarea(
-  { label, required, hint, error, className = '', id: providedId, rows = 4, ...props },
+  { label, required, hint, error, className = '', id: providedId, rows = 3, ...props },
   ref
 ) {
   const autoId = useId();
@@ -77,6 +86,7 @@ export const Textarea = forwardRef(function Textarea(
         aria-invalid={Boolean(error)}
         className={cn(
           baseControlClasses,
+          'py-2.5',
           error
             ? 'border-rose-400 focus:border-rose-500'
             : 'border-slate-300 dark:border-slate-700 focus:border-indigo-500',
@@ -89,7 +99,18 @@ export const Textarea = forwardRef(function Textarea(
 });
 
 export const Select = forwardRef(function Select(
-  { label, required, hint, error, children, options = [], placeholder, className = '', id: providedId, ...props },
+  {
+    label,
+    required,
+    hint,
+    error,
+    children,
+    options = [],
+    placeholder,
+    className = '',
+    id: providedId,
+    ...props
+  },
   ref
 ) {
   const autoId = useId();
@@ -136,24 +157,31 @@ export const Checkbox = forwardRef(function Checkbox(
 
   return (
     <div className={cn('space-y-1', className)}>
-      <label htmlFor={id} className="inline-flex items-start gap-2.5 cursor-pointer">
+      <label
+        htmlFor={id}
+        className="inline-flex min-h-[40px] items-center gap-2.5 cursor-pointer py-1"
+      >
         <input
           id={id}
           ref={ref}
           type="checkbox"
-          className="mt-0.5 h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 dark:border-slate-600 dark:bg-slate-800"
+          className="h-5 w-5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 dark:border-slate-600 dark:bg-slate-800 shrink-0"
           {...props}
         />
         <span className="text-sm text-slate-700 dark:text-slate-200">
           <span className="font-medium">{label}</span>
           {description && (
-            <span className="block text-xs text-slate-500 dark:text-slate-400">{description}</span>
+            <span className="block text-xs text-slate-600 dark:text-slate-300">{description}</span>
           )}
         </span>
       </label>
       {error && (
-        <p role="alert" className="text-xs font-medium text-rose-600 dark:text-rose-400">
-          {error}
+        <p
+          role="alert"
+          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-rose-700 dark:text-rose-400"
+        >
+          <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <span>{error}</span>
         </p>
       )}
     </div>
@@ -166,7 +194,7 @@ export function RadioGroup({ label, required, hint, error, options = [], value, 
       {label && (
         <legend className="text-sm font-medium text-slate-700 dark:text-slate-200">
           {label}
-          {required && <span className="ml-1 text-rose-500">*</span>}
+          {required && <span className="ml-1 text-rose-600">*</span>}
         </legend>
       )}
       <div className="space-y-2">
@@ -176,7 +204,7 @@ export function RadioGroup({ label, required, hint, error, options = [], value, 
           return (
             <label
               key={val}
-              className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-700 cursor-pointer hover:border-indigo-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+              className="flex min-h-[44px] items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-700 cursor-pointer hover:border-indigo-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
             >
               <input
                 type="radio"
@@ -191,10 +219,14 @@ export function RadioGroup({ label, required, hint, error, options = [], value, 
           );
         })}
       </div>
-      {hint && !error && <p className="text-xs text-slate-500">{hint}</p>}
+      {hint && !error && <p className="text-xs text-slate-600 dark:text-slate-300">{hint}</p>}
       {error && (
-        <p role="alert" className="text-xs font-medium text-rose-600">
-          {error}
+        <p
+          role="alert"
+          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-rose-700 dark:text-rose-400"
+        >
+          <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <span>{error}</span>
         </p>
       )}
     </fieldset>

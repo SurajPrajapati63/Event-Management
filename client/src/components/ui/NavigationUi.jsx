@@ -23,10 +23,10 @@ export function Tabs({ tabs = [], activeTab, onChange, className = '' }) {
             aria-selected={isActive}
             onClick={() => onChange(tab.id)}
             className={cn(
-              'inline-flex items-center gap-2 border-b-2 px-3.5 py-2.5 text-sm font-medium whitespace-nowrap transition-colors',
+              'inline-flex min-h-[42px] items-center gap-2 border-b-2 px-3.5 py-2 text-sm font-medium whitespace-nowrap transition-colors',
               isActive
                 ? 'border-indigo-600 text-indigo-600 dark:border-indigo-400 dark:text-indigo-400'
-                : 'border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
+                : 'border-transparent text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
             )}
           >
             {Icon && <Icon className="h-4 w-4" aria-hidden="true" />}
@@ -55,9 +55,9 @@ export function Pagination({ page, totalPages, total, onPageChange }) {
 
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 pt-4">
-      <p className="text-xs text-slate-500 dark:text-slate-400">
-        Page <span className="font-medium text-slate-700 dark:text-slate-200">{page}</span> of{' '}
-        <span className="font-medium text-slate-700 dark:text-slate-200">{totalPages}</span>
+      <p className="text-xs text-slate-600 dark:text-slate-300">
+        Page <span className="font-medium text-slate-800 dark:text-slate-100">{page}</span> of{' '}
+        <span className="font-medium text-slate-800 dark:text-slate-100">{totalPages}</span>
         {total !== undefined && ` (${total} total)`}
       </p>
       <div className="flex items-center gap-2">
@@ -102,7 +102,7 @@ export function Stepper({ steps = [], currentStep = 0, onStepClick, maxReachable
                 disabled={!clickable}
                 onClick={() => clickable && onStepClick(index)}
                 className={cn(
-                  'flex items-center gap-2.5 text-left rounded-xl px-2 py-1.5 transition-colors',
+                  'flex min-h-[40px] items-center gap-2.5 text-left rounded-xl px-2 py-1.5 transition-colors',
                   clickable ? 'hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer' : 'cursor-default'
                 )}
               >

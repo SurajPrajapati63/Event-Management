@@ -8,9 +8,21 @@
     scroll-behavior: smooth;
   }
 
-  *:focus-visible {
-    @apply outline-none ring-2 ring-indigo-500 ring-offset-2;
+  html.dark {
+    color-scheme: dark;
   }
+
+  body {
+    @apply text-body text-slate-800 dark:text-slate-100;
+  }
+
+  *:focus-visible {
+    @apply outline-none ring-2 ring-indigo-500 ring-offset-2 dark:ring-offset-slate-900;
+  }
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -7,6 +7,12 @@ export default {
       fontFamily: {
         sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
+      fontSize: {
+        caption: ['0.75rem', { lineHeight: '1.4' }],
+        'body-sm': ['0.8125rem', { lineHeight: '1.45' }],
+        body: ['0.875rem', { lineHeight: '1.55' }],
+        'body-lg': ['1rem', { lineHeight: '1.6' }],
+      },
       colors: {
         brand: {
           50: '#EEF2FF',

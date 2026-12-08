@@ -77,6 +77,7 @@ export function ImageUploader({
             <img
               src={displayUrl}
               alt={label || 'Uploaded preview'}
+              loading="lazy"
               className="h-full w-full object-cover"
             />
             <div className="absolute inset-0 flex items-center justify-center gap-2 bg-slate-900/40 opacity-0 transition-opacity group-hover:opacity-100">
@@ -104,16 +105,18 @@ export function ImageUploader({
           <button
             type="button"
             onClick={() => inputRef.current?.click()}
-            className="flex h-full w-full flex-col items-center justify-center gap-2 p-4 text-center text-slate-500 hover:text-indigo-600 dark:text-slate-400"
+            className="flex h-full w-full flex-col items-center justify-center gap-1.5 p-4 text-center text-slate-600 hover:text-indigo-600 dark:text-slate-300"
           >
-            <UploadCloud className="h-7 w-7 text-slate-400" />
+            <UploadCloud className="h-7 w-7 text-slate-500 dark:text-slate-300" />
             <div className="text-xs sm:text-sm">
               <span className="font-semibold text-indigo-600 dark:text-indigo-400">
                 Click to upload
               </span>{' '}
               or drag and drop
             </div>
-            <span className="text-xs text-slate-400">PNG, JPG, WebP, GIF up to {maxMb} MB</span>
+            <span className="text-xs text-slate-600 dark:text-slate-300">
+              PNG, JPG, WebP, GIF up to {maxMb} MB
+            </span>
           </button>
         )}
 
@@ -126,7 +129,7 @@ export function ImageUploader({
         />
       </div>
 
-      {hint && <p className="text-xs text-slate-500 dark:text-slate-400">{hint}</p>}
+      {hint && <p className="text-xs text-slate-600 dark:text-slate-300">{hint}</p>}
     </div>
   );
 }
