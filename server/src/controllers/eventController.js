@@ -510,6 +510,45 @@ export const updateLandingPage = asyncHandler(async (req, res) => {
   });
 });
 
+export const updateFormFields = asyncHandler(async (req, res) => {
+  const event = req.event;
+  const incomingFields = req.body.formFields;
+
+  const hasRegistrations =
+    event.registrationCount > 0 || Boolean(await Registration.exists({ event: event._id }));
+
+  if (hasRegistrations) {
+    const existingById = new Map((event.formFields || []).map((f) => [f.id, f]));
+    for (const nextField of incomingFields) {
+      const prevField = existingById.get(nextField.id);
+      if (prevField && prevField.type !== nextField.type) {
+        throw new ApiError(
+          400,
+          `Cannot change field type for "${prevField.label}" after registrations exist. Add a new field instead.`,
+          [
+            {
+              field: 'formFields',
+              message: `Type change blocked on "${prevField.label}" (${prevField.type} -> ${nextField.type})`,
+            },
+          ]
+        );
+      }
+    }
+  }
+
+  event.formFields = incomingFields.map((field, index) => ({
+    ...field,
+    order: index,
+  }));
+  await event.save();
+
+  return sendSuccess(res, {
+    statusCode: 200,
+    data: { formFields: event.formFields },
+    message: 'Registration form saved successfully',
+  });
+});
+
 export const deleteEvent = asyncHandler(async (req, res) => {
   const event = req.event;
   const confirmName = req.body?.confirmName || req.query?.confirmName || '';

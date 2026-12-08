@@ -100,3 +100,21 @@ export const uploadEventMediaMiddleware = multer({
   { name: 'gallery', maxCount: 1 },
   { name: 'sectionImage', maxCount: 1 },
 ]);
+
+export const uploadFormFilesMiddleware = multer({
+  storage: multer.memoryStorage(),
+  limits: {
+    fileSize: UPLOAD_LIMITS.FORM_FILE_MAX_BYTES,
+    files: 5,
+  },
+  fileFilter(_req, file, cb) {
+    if (!UPLOAD_LIMITS.ALLOWED_IMAGE_MIMES.includes(file.mimetype)) {
+      return cb(
+        new ApiError(400, 'Only JPEG, PNG, WebP, or GIF image files are allowed for form uploads', [
+          { field: file.fieldname, message: 'Unsupported file type' },
+        ])
+      );
+    }
+    return cb(null, true);
+  },
+}).any();

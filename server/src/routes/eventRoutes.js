@@ -8,6 +8,7 @@ import {
   removeEventMedia,
   updateEvent,
   updateEventStatus,
+  updateFormFields,
   updateLandingPage,
   uploadEventMedia,
 } from '../controllers/eventController.js';
@@ -29,6 +30,7 @@ import {
   updateEventSchema,
   updateLandingPageSchema,
 } from '../validators/eventValidator.js';
+import { updateFormSchema } from '../validators/formValidator.js';
 import {
   createTicketSchema,
   reorderTicketsSchema,
@@ -61,6 +63,12 @@ router.put(
   requireEventOwnership,
   validate({ body: updateLandingPageSchema }),
   updateLandingPage
+);
+router.put(
+  '/:id/form',
+  requireEventOwnership,
+  validate({ body: updateFormSchema }),
+  updateFormFields
 );
 
 // Ticket categories nested under an owned event
