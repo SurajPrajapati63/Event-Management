@@ -127,7 +127,7 @@ export function DashboardHomePage() {
             action={
               <Link
                 to="/dashboard/events"
-                className="inline-flex min-h-[40px] sm:min-h-0 items-center gap-1 text-xs font-semibold text-indigo-700 hover:text-indigo-800 dark:text-indigo-300"
+                className="inline-flex min-h-[40px] lg:min-h-0 items-center gap-1 text-xs font-semibold text-indigo-700 hover:text-indigo-800 dark:text-indigo-300"
               >
                 View all
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -172,7 +172,7 @@ export function DashboardHomePage() {
                       <Link
                         to={`/dashboard/events/${ev._id}`}
                         title={ev.name}
-                        className="inline-flex min-h-[40px] sm:min-h-0 items-center truncate max-w-full font-semibold text-slate-900 hover:text-indigo-600 dark:text-white py-1"
+                        className="inline-flex min-h-[40px] lg:min-h-0 items-center truncate max-w-full font-semibold text-slate-900 hover:text-indigo-600 dark:text-white py-1"
                       >
                         {ev.name}
                       </Link>
@@ -189,7 +189,7 @@ export function DashboardHomePage() {
                         target="_blank"
                         rel="noreferrer"
                         aria-label={`Open public page for ${ev.name}`}
-                        className="inline-flex min-h-[40px] min-w-[40px] sm:min-h-[34px] sm:min-w-[34px] items-center justify-center rounded-lg text-slate-600 hover:bg-slate-200/60 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-700"
+                        className="inline-flex min-h-[40px] min-w-[40px] lg:min-h-[34px] lg:min-w-[34px] items-center justify-center rounded-lg text-slate-600 hover:bg-slate-200/60 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-700"
                         title="Open public page"
                       >
                         <ExternalLink className="h-4 w-4" />

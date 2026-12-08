@@ -15,9 +15,9 @@ const VARIANT_CLASSES = {
 };
 
 const SIZE_CLASSES = {
-  sm: 'min-h-[40px] sm:min-h-[34px] sm:h-8 px-3 text-xs rounded-lg gap-1.5',
-  md: 'min-h-[44px] sm:min-h-[40px] sm:h-10 px-4 text-sm rounded-xl gap-2',
-  lg: 'min-h-[46px] sm:min-h-[44px] px-5 text-base rounded-xl gap-2',
+  sm: 'min-h-[40px] lg:min-h-[34px] lg:h-8 px-3 text-xs rounded-lg gap-1.5',
+  md: 'min-h-[44px] lg:min-h-[40px] lg:h-10 px-4 text-sm rounded-xl gap-2',
+  lg: 'min-h-[46px] lg:min-h-[44px] px-5 text-base rounded-xl gap-2',
 };
 
 export function Button({

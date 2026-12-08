@@ -63,7 +63,7 @@ export function LandingMarketingPage() {
 
           <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
             {user ? (
-              <Link to="/dashboard">
+              <Link to="/dashboard" className="inline-flex">
                 <Button size="sm">
                   Dashboard
                   <ArrowRight className="h-4 w-4" />
@@ -71,12 +71,12 @@ export function LandingMarketingPage() {
               </Link>
             ) : (
               <>
-                <Link to="/login">
+                <Link to="/login" className="inline-flex">
                   <Button variant="ghost" size="sm">
                     Log In
                   </Button>
                 </Link>
-                <Link to="/signup">
+                <Link to="/signup" className="inline-flex">
                   <Button size="sm">
                     <span className="sm:hidden">Sign Up</span>
                     <span className="hidden sm:inline">Get Started Free</span>

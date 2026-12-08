@@ -243,7 +243,7 @@ function SectionBlock({ section, event, theme, isDarkSurface, isPreview = false 
                     href={event.venue.mapLink}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="mt-1 inline-flex min-h-[40px] sm:min-h-0 items-center gap-1.5 text-sm font-semibold hover:underline"
+                    className="mt-1 inline-flex min-h-[40px] lg:min-h-0 items-center gap-1.5 text-sm font-semibold hover:underline"
                     style={{ color: theme.primaryColor }}
                   >
                     Open in Maps
@@ -264,7 +264,7 @@ function SectionBlock({ section, event, theme, isDarkSurface, isPreview = false 
                     href={event.onlineLink}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="mt-0.5 inline-flex items-center gap-1.5 text-sm hover:underline"
+                    className="mt-0.5 inline-flex min-h-[40px] lg:min-h-0 items-center gap-1.5 text-sm hover:underline"
                     style={{ color: theme.primaryColor }}
                   >
                     {event.onlineLink}
@@ -296,7 +296,7 @@ function SectionBlock({ section, event, theme, isDarkSurface, isPreview = false 
             {(c.email || event?.contact?.email || event?.organizer?.email) && (
               <a
                 href={`mailto:${c.email || event?.contact?.email || event?.organizer?.email}`}
-                className="inline-flex min-h-[40px] sm:min-h-0 items-center gap-2 hover:underline"
+                className="inline-flex min-h-[40px] lg:min-h-0 items-center gap-2 hover:underline"
               >
                 <Mail className="h-4 w-4" style={{ color: theme.primaryColor }} />
                 {c.email || event?.contact?.email || event?.organizer?.email}

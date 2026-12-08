@@ -82,7 +82,7 @@ export function EventsListPage() {
                 setStatus(f.value);
                 setPage(1);
               }}
-              className={`min-h-[40px] sm:min-h-[34px] rounded-xl px-3.5 py-1.5 text-xs font-medium transition-colors ${
+              className={`min-h-[40px] lg:min-h-[34px] rounded-xl px-3.5 py-1.5 text-xs font-medium transition-colors ${
                 status === f.value
                   ? 'bg-indigo-600 text-white'
                   : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 dark:bg-slate-900 dark:text-slate-200 dark:border-slate-700'
@@ -174,7 +174,7 @@ export function EventsListPage() {
                   <Link
                     to={`/dashboard/events/${ev._id}`}
                     title={ev.name}
-                    className="flex min-h-[40px] sm:min-h-0 items-center py-1 text-base font-semibold text-slate-900 hover:text-indigo-600 dark:text-white"
+                    className="flex min-h-[40px] lg:min-h-0 items-center py-1 text-base font-semibold text-slate-900 hover:text-indigo-600 dark:text-white"
                   >
                     <span className="truncate">{ev.name}</span>
                   </Link>
@@ -199,7 +199,7 @@ export function EventsListPage() {
                             target="_blank"
                             rel="noreferrer"
                             aria-label={`Open public page for ${ev.name}`}
-                            className="inline-flex min-h-[40px] min-w-[40px] sm:min-h-[34px] sm:min-w-[34px] items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 hover:text-indigo-600 dark:text-slate-300 dark:hover:bg-slate-800"
+                            className="inline-flex min-h-[40px] min-w-[40px] lg:min-h-[34px] lg:min-w-[34px] items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 hover:text-indigo-600 dark:text-slate-300 dark:hover:bg-slate-800"
                             title="View public page"
                           >
                             <ExternalLink className="h-4 w-4" />
@@ -208,7 +208,7 @@ export function EventsListPage() {
                             type="button"
                             onClick={() => handleCopyLink(ev.slug)}
                             aria-label={`Copy public link for ${ev.name}`}
-                            className="inline-flex min-h-[40px] min-w-[40px] sm:min-h-[34px] sm:min-w-[34px] items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 hover:text-indigo-600 dark:text-slate-300 dark:hover:bg-slate-800"
+                            className="inline-flex min-h-[40px] min-w-[40px] lg:min-h-[34px] lg:min-w-[34px] items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 hover:text-indigo-600 dark:text-slate-300 dark:hover:bg-slate-800"
                             title="Copy public link"
                           >
                             <Copy className="h-4 w-4" />
