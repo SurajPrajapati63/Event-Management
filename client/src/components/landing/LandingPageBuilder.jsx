@@ -124,7 +124,9 @@ function SortableSectionItem({
           <p className="truncate text-sm font-medium text-slate-900 dark:text-white">
             {section.title || section.type}
           </p>
-          <p className="text-[11px] uppercase tracking-wider text-slate-400">{section.type}</p>
+          <p className="text-xs uppercase tracking-wider text-slate-600 dark:text-slate-300">
+            {section.type}
+          </p>
         </button>
       </div>
 
@@ -133,7 +135,8 @@ function SortableSectionItem({
           type="button"
           onClick={onToggle}
           title={section.enabled !== false ? 'Hide section' : 'Show section'}
-          className="rounded p-1 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+          aria-label={section.enabled !== false ? 'Hide section' : 'Show section'}
+          className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
         >
           {section.enabled !== false ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
         </button>
@@ -142,7 +145,7 @@ function SortableSectionItem({
           disabled={index === 0}
           onClick={() => onMove(index, -1)}
           aria-label="Move up"
-          className="rounded p-1 text-slate-400 hover:bg-slate-100 disabled:opacity-30"
+          className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 disabled:opacity-30 dark:text-slate-300 dark:hover:bg-slate-800"
         >
           <ArrowUp className="h-3.5 w-3.5" />
         </button>
@@ -151,7 +154,7 @@ function SortableSectionItem({
           disabled={index === total - 1}
           onClick={() => onMove(index, 1)}
           aria-label="Move down"
-          className="rounded p-1 text-slate-400 hover:bg-slate-100 disabled:opacity-30"
+          className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 disabled:opacity-30 dark:text-slate-300 dark:hover:bg-slate-800"
         >
           <ArrowDown className="h-3.5 w-3.5" />
         </button>
@@ -159,7 +162,7 @@ function SortableSectionItem({
           type="button"
           onClick={onDelete}
           aria-label="Delete section"
-          className="rounded p-1 text-rose-500 hover:bg-rose-50"
+          className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg text-rose-600 hover:bg-rose-50 dark:text-rose-400"
         >
           <Trash2 className="h-3.5 w-3.5" />
         </button>
@@ -189,12 +192,13 @@ export function LandingPageBuilder({ event, onSaved }) {
   }));
 
   const [editorTab, setEditorTab] = useState('sections');
+  const [mobilePane, setMobilePane] = useState('editor'); // 'editor' | 'preview' below lg
   const [selectedSectionId, setSelectedSectionId] = useState(
     config.sections[0]?.id || null
   );
   const [device, setDevice] = useState('desktop');
   const [saveStatus, setSaveStatus] = useState('saved'); // 'saved' | 'unsaved' | 'saving' | 'failed'
-  const isFirstRender = useRef(true);
+  const lastSavedSnapshotRef = useRef(JSON.stringify(config));
 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
@@ -221,6 +225,7 @@ export function LandingPageBuilder({ event, onSaved }) {
         sections: (nextCfg.sections || []).map((s, idx) => ({ ...s, order: idx })),
       };
       const saved = await eventApi.updateLandingPage(event._id, normalized);
+      lastSavedSnapshotRef.current = JSON.stringify(nextCfg);
       setSaveStatus('saved');
       onSaved?.(saved);
       if (!silent) toast.success('Landing page saved');
@@ -230,10 +235,10 @@ export function LandingPageBuilder({ event, onSaved }) {
     }
   };
 
-  // Debounced autosave
+  // Debounced autosave — skips initial mount / StrictMode double-invocation via snapshot comparison
   useEffect(() => {
-    if (isFirstRender.current) {
-      isFirstRender.current = false;
+    const currentSnapshot = JSON.stringify(config);
+    if (currentSnapshot === lastSavedSnapshotRef.current) {
       return;
     }
     setSaveStatus('unsaved');
@@ -362,10 +367,22 @@ export function LandingPageBuilder({ event, onSaved }) {
         </div>
       </div>
 
-      {/* Split screen */}
+      {/* Mobile/Tablet Editor vs Preview switch */}
+      <div className="lg:hidden">
+        <Tabs
+          activeTab={mobilePane}
+          onChange={setMobilePane}
+          tabs={[
+            { id: 'editor', label: 'Edit Sections & Theme' },
+            { id: 'preview', label: 'Live Preview' },
+          ]}
+        />
+      </div>
+
+      {/* Split screen on lg+ */}
       <div className="grid gap-5 lg:grid-cols-12 items-start">
         {/* Editor column */}
-        <Card className="lg:col-span-5 space-y-4">
+        <Card className={`lg:col-span-5 space-y-4 ${mobilePane === 'preview' ? 'hidden lg:block' : ''}`}>
           <Tabs
             activeTab={editorTab}
             onChange={setEditorTab}
@@ -433,11 +450,16 @@ export function LandingPageBuilder({ event, onSaved }) {
                         }
                         className="h-6 w-8 cursor-pointer rounded border-0 bg-transparent p-0"
                       />
-                      <span className="text-[11px] font-mono">{config.theme[c.key]}</span>
+                      <span className="text-xs font-mono">{config.theme[c.key]}</span>
                     </div>
                   </label>
                 ))}
               </div>
+              {config.theme.primaryColor === config.theme.backgroundColor && (
+                <p className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs font-medium text-amber-900">
+                  Warning: Primary color matches background color — buttons and accents may be hard to read.
+                </p>
+              )}
             </div>
           )}
 
@@ -1019,7 +1041,11 @@ export function LandingPageBuilder({ event, onSaved }) {
         </Card>
 
         {/* Live Preview column */}
-        <div className="lg:col-span-7 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 p-2 sm:p-4 dark:border-slate-800 dark:bg-slate-950">
+        <div
+          className={`lg:col-span-7 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 p-2 sm:p-4 dark:border-slate-800 dark:bg-slate-950 ${
+            mobilePane === 'editor' ? 'hidden lg:block' : ''
+          }`}
+        >
           <div className={`overflow-hidden rounded-xl bg-white transition-all duration-200 ${previewWidths[device]}`}>
             <LandingPageRenderer
               config={config}

@@ -77,18 +77,18 @@ export function DashboardHomePage() {
   const displayedEvents = eventTab === 'upcoming' ? data?.upcoming || [] : data?.past || [];
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
+    <div className="space-y-5 min-w-0">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="min-w-0">
           <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
             Dashboard
           </h1>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+          <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-300">
             Overview of your events and recent attendee registrations
           </p>
         </div>
         <Link to="/dashboard/events/new">
-          <Button size="lg">
+          <Button>
             <CalendarPlus className="h-4 w-4" />
             Create Event
           </Button>
@@ -96,22 +96,22 @@ export function DashboardHomePage() {
       </div>
 
       {/* Stat cards */}
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-3.5 sm:gap-4 sm:grid-cols-3">
         {statCards.map((stat) => {
           const Icon = stat.icon;
           return (
             <Card key={stat.label}>
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
+              <div className="flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="text-sm font-medium text-slate-600 dark:text-slate-300">
                     {stat.label}
                   </p>
-                  <p className="mt-2 text-3xl font-bold text-slate-900 dark:text-white">
+                  <p className="mt-1.5 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
                     {stat.value}
                   </p>
                 </div>
-                <div className={`flex h-12 w-12 items-center justify-center rounded-2xl ${stat.color}`}>
-                  <Icon className="h-6 w-6" />
+                <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ${stat.color}`}>
+                  <Icon className="h-5 w-5" />
                 </div>
               </div>
             </Card>
@@ -119,15 +119,15 @@ export function DashboardHomePage() {
         })}
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-5">
+      <div className="grid gap-5 lg:grid-cols-5 min-w-0">
         {/* Upcoming / Past Events */}
-        <Card className="lg:col-span-3">
+        <Card className="lg:col-span-3 min-w-0">
           <CardHeader
             title="Your Events"
             action={
               <Link
                 to="/dashboard/events"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400"
+                className="inline-flex min-h-[40px] sm:min-h-0 items-center gap-1 text-xs font-semibold text-indigo-700 hover:text-indigo-800 dark:text-indigo-300"
               >
                 View all
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -143,7 +143,7 @@ export function DashboardHomePage() {
             ]}
           />
 
-          <div className="mt-4 space-y-3">
+          <div className="mt-3.5 space-y-2.5 min-w-0">
             {displayedEvents.length === 0 ? (
               <EmptyState
                 icon={CalendarDays}
@@ -165,29 +165,31 @@ export function DashboardHomePage() {
               displayedEvents.map((ev) => (
                 <div
                   key={ev._id}
-                  className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200/80 p-3.5 hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800/40"
+                  className="flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-slate-200/80 p-3 hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800/40 min-w-0"
                 >
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2 min-w-0">
                       <Link
                         to={`/dashboard/events/${ev._id}`}
-                        className="truncate font-semibold text-slate-900 hover:text-indigo-600 dark:text-white"
+                        title={ev.name}
+                        className="truncate max-w-full font-semibold text-slate-900 hover:text-indigo-600 dark:text-white py-1"
                       >
                         {ev.name}
                       </Link>
                       <StatusPill status={ev.status} />
                     </div>
-                    <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                    <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300">
                       {formatDate(ev.date)} &bull; {ev.registrationCount}/{ev.maxRegistrations} registered
                     </p>
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1.5 shrink-0">
                     {ev.status === 'published' && !ev.isTakenDown && (
                       <Link
                         to={`/event/${ev.slug}`}
                         target="_blank"
                         rel="noreferrer"
-                        className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-200/60 hover:text-slate-800 dark:hover:bg-slate-700"
+                        aria-label={`Open public page for ${ev.name}`}
+                        className="inline-flex min-h-[40px] min-w-[40px] sm:min-h-[34px] sm:min-w-[34px] items-center justify-center rounded-lg text-slate-600 hover:bg-slate-200/60 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-700"
                         title="Open public page"
                       >
                         <ExternalLink className="h-4 w-4" />
@@ -206,7 +208,7 @@ export function DashboardHomePage() {
         </Card>
 
         {/* Recent Registrations */}
-        <Card className="lg:col-span-2">
+        <Card className="lg:col-span-2 min-w-0">
           <CardHeader title="Recent Registrations" description="Latest signups across all events" />
           {(data?.recentRegistrations || []).length === 0 ? (
             <EmptyState
@@ -217,15 +219,15 @@ export function DashboardHomePage() {
           ) : (
             <div className="divide-y divide-slate-100 dark:divide-slate-800">
               {data.recentRegistrations.map((reg) => (
-                <div key={reg._id} className="py-3 first:pt-0 last:pb-0">
+                <div key={reg._id} className="py-2.5 first:pt-0 last:pb-0 min-w-0">
                   <div className="flex items-center justify-between gap-2">
                     <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">
                       {reg.name}
                     </p>
                     <StatusPill status={reg.status} />
                   </div>
-                  <p className="truncate text-xs text-slate-500 dark:text-slate-400">{reg.email}</p>
-                  <div className="mt-1 flex items-center justify-between text-xs text-slate-400">
+                  <p className="truncate text-xs text-slate-600 dark:text-slate-300">{reg.email}</p>
+                  <div className="mt-1 flex items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
                     <span className="truncate">
                       {reg.event?.name} &bull; {reg.ticketCategory?.name}
                     </span>

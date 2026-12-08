@@ -159,46 +159,46 @@ export function AdminPanelPage() {
         <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
           Platform Admin Panel
         </h1>
-        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+        <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
           Moderate organizations, monitor events, and enforce platform policies
         </p>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-4">
+      <div className="grid gap-3.5 sm:gap-4 grid-cols-2 lg:grid-cols-4">
         <Card>
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2">
             <div>
-              <p className="text-xs text-slate-500">Organizations</p>
+              <p className="text-xs font-medium text-slate-600 dark:text-slate-300">Organizations</p>
               <p className="mt-1 text-2xl font-bold">{stats?.totalOrganizations ?? 0}</p>
             </div>
-            <Building2 className="h-6 w-6 text-indigo-500" />
+            <Building2 className="h-6 w-6 text-indigo-500 shrink-0" />
           </div>
         </Card>
         <Card>
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2">
             <div>
-              <p className="text-xs text-slate-500">Published Events</p>
+              <p className="text-xs font-medium text-slate-600 dark:text-slate-300">Published Events</p>
               <p className="mt-1 text-2xl font-bold">{stats?.publishedEvents ?? 0}</p>
             </div>
-            <CalendarDays className="h-6 w-6 text-emerald-500" />
+            <CalendarDays className="h-6 w-6 text-emerald-500 shrink-0" />
           </div>
         </Card>
         <Card>
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2">
             <div>
-              <p className="text-xs text-slate-500">Taken Down</p>
+              <p className="text-xs font-medium text-slate-600 dark:text-slate-300">Taken Down</p>
               <p className="mt-1 text-2xl font-bold">{stats?.takenDownEvents ?? 0}</p>
             </div>
-            <ShieldAlert className="h-6 w-6 text-rose-500" />
+            <ShieldAlert className="h-6 w-6 text-rose-500 shrink-0" />
           </div>
         </Card>
         <Card>
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2">
             <div>
-              <p className="text-xs text-slate-500">Total Registrations</p>
+              <p className="text-xs font-medium text-slate-600 dark:text-slate-300">Total Registrations</p>
               <p className="mt-1 text-2xl font-bold">{stats?.totalRegistrations ?? 0}</p>
             </div>
-            <Users className="h-6 w-6 text-violet-500" />
+            <Users className="h-6 w-6 text-violet-500 shrink-0" />
           </div>
         </Card>
       </div>

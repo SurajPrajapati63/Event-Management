@@ -117,7 +117,7 @@ function SortableFieldCard({
             disabled={index === 0}
             onClick={() => onMove(index, -1)}
             aria-label="Move field up"
-            className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 disabled:opacity-30 dark:hover:bg-slate-800"
+            className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 disabled:opacity-30 dark:text-slate-300 dark:hover:bg-slate-800"
           >
             <ArrowUp className="h-4 w-4" />
           </button>
@@ -126,7 +126,7 @@ function SortableFieldCard({
             disabled={index === total - 1}
             onClick={() => onMove(index, 1)}
             aria-label="Move field down"
-            className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 disabled:opacity-30 dark:hover:bg-slate-800"
+            className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 disabled:opacity-30 dark:text-slate-300 dark:hover:bg-slate-800"
           >
             <ArrowDown className="h-4 w-4" />
           </button>
@@ -135,7 +135,7 @@ function SortableFieldCard({
               type="button"
               onClick={() => onRemove(field.id)}
               aria-label={`Remove ${field.label}`}
-              className="rounded-lg p-1 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40"
+              className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/40"
             >
               <Trash2 className="h-4 w-4" />
             </button>

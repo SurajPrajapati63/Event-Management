@@ -108,7 +108,7 @@ export function EventManagePage() {
             <StatusPill status={event.status} />
             <StatusPill status={registrationState} />
           </div>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
             {formatDate(event.date)} &bull; {event.startTime}–{event.endTime} UTC &bull;{' '}
             <span className="font-mono text-xs">/event/{event.slug}</span>
           </p>
@@ -205,40 +205,40 @@ export function EventManagePage() {
       />
 
       {activeTab === 'overview' && (
-        <div className="space-y-6">
-          <div className="grid gap-4 sm:grid-cols-4">
+        <div className="space-y-5">
+          <div className="grid gap-3.5 sm:gap-4 grid-cols-2 lg:grid-cols-4">
             <Card>
-              <p className="text-xs font-medium text-slate-500">Confirmed</p>
+              <p className="text-xs font-medium text-slate-600 dark:text-slate-300">Confirmed</p>
               <p className="mt-1.5 text-2xl font-bold">{stats?.totalConfirmed ?? event.registrationCount}</p>
             </Card>
             <Card>
-              <p className="text-xs font-medium text-slate-500">Cancelled</p>
+              <p className="text-xs font-medium text-slate-600 dark:text-slate-300">Cancelled</p>
               <p className="mt-1.5 text-2xl font-bold">{stats?.totalCancelled ?? 0}</p>
             </Card>
             <Card>
-              <p className="text-xs font-medium text-slate-500">Seats Remaining</p>
+              <p className="text-xs font-medium text-slate-600 dark:text-slate-300">Seats Remaining</p>
               <p className="mt-1.5 text-2xl font-bold">
                 {stats?.seatsRemaining ?? Math.max(0, event.maxRegistrations - event.registrationCount)}
               </p>
             </Card>
             <Card>
-              <p className="text-xs font-medium text-slate-500">Total Capacity</p>
+              <p className="text-xs font-medium text-slate-600 dark:text-slate-300">Total Capacity</p>
               <p className="mt-1.5 text-2xl font-bold">{event.maxRegistrations}</p>
             </Card>
           </div>
 
-          <div className="grid gap-6 lg:grid-cols-3">
+          <div className="grid gap-5 lg:grid-cols-3">
             <Card className="lg:col-span-2">
               <CardHeader
                 title="Registrations Over Time (Last 14 Days)"
                 description="Daily confirmed signups (UTC)"
               />
-              <div className="h-64 w-full">
+              <div className="h-60 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={stats?.registrationsPerDay || []}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                    <XAxis dataKey="date" tick={{ fontSize: 11 }} tickFormatter={(d) => d.slice(5)} />
-                    <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#cbd5e1" />
+                    <XAxis dataKey="date" tick={{ fontSize: 12 }} tickFormatter={(d) => d.slice(5)} />
+                    <YAxis allowDecimals={false} tick={{ fontSize: 12 }} />
                     <RechartsTooltip />
                     <Bar dataKey="count" name="Registrations" fill="#4f46e5" radius={[6, 6, 0, 0]} />
                   </BarChart>
@@ -248,11 +248,19 @@ export function EventManagePage() {
 
             <Card>
               <CardHeader title="Share Public Link" description="Scan or copy link for attendees" />
-              <div className="flex flex-col items-center gap-4">
+              <div className="flex flex-col items-center gap-3.5">
                 <div className="rounded-2xl border border-slate-200 bg-white p-3">
-                  <QRCodeSVG value={publicUrl} size={140} />
+                  <QRCodeSVG
+                    value={publicUrl}
+                    size={140}
+                    title={`QR code for ${event.name}`}
+                    role="img"
+                    aria-label={`QR code for ${event.name}`}
+                  />
                 </div>
-                <p className="break-all text-center font-mono text-xs text-slate-500">{publicUrl}</p>
+                <p className="break-all text-center font-mono text-xs text-slate-600 dark:text-slate-300">
+                  {publicUrl}
+                </p>
                 <div className="flex w-full gap-2">
                   <Button size="sm" variant="outline" className="flex-1" onClick={handleCopy}>
                     <Copy className="h-3.5 w-3.5" />
@@ -280,7 +288,7 @@ export function EventManagePage() {
                   <div key={t.id || t._id} className="space-y-1.5">
                     <div className="flex items-center justify-between text-sm">
                       <span className="font-medium">{t.name}</span>
-                      <span className="text-xs text-slate-500">
+                      <span className="text-xs text-slate-600 dark:text-slate-300">
                         {t.registeredCount} / {t.quantity} claimed ({t.remaining ?? t.remainingSeats} left)
                       </span>
                     </div>

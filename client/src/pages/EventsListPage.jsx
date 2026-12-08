@@ -82,10 +82,10 @@ export function EventsListPage() {
                 setStatus(f.value);
                 setPage(1);
               }}
-              className={`rounded-xl px-3 py-1.5 text-xs font-medium transition-colors ${
+              className={`min-h-[40px] sm:min-h-[34px] rounded-xl px-3.5 py-1.5 text-xs font-medium transition-colors ${
                 status === f.value
                   ? 'bg-indigo-600 text-white'
-                  : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 dark:bg-slate-900 dark:text-slate-300 dark:border-slate-700'
+                  : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 dark:bg-slate-900 dark:text-slate-200 dark:border-slate-700'
               }`}
             >
               {f.label}
@@ -94,14 +94,14 @@ export function EventsListPage() {
         </div>
 
         <div className="relative w-full sm:w-72">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
           <input
             type="search"
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
             placeholder="Search events by name or slug..."
             aria-label="Search events"
-            className="w-full rounded-xl border border-slate-300 bg-white py-2 pl-9 pr-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+            className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-white py-2 pl-9 pr-3.5 text-base sm:text-sm text-slate-900 placeholder:text-slate-500 focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-400"
           />
         </div>
       </div>
@@ -156,10 +156,11 @@ export function EventsListPage() {
                     <img
                       src={resolveMediaUrl(ev.bannerUrl)}
                       alt={ev.name}
+                      loading="lazy"
                       className="h-full w-full object-cover"
                     />
                   ) : (
-                    <div className="flex h-full w-full items-center justify-center p-4 text-center text-white/90 font-semibold">
+                    <div className="flex h-full w-full items-center justify-center p-4 text-center text-white/95 font-semibold line-clamp-2">
                       {ev.name}
                     </div>
                   )}
@@ -169,26 +170,27 @@ export function EventsListPage() {
                   </div>
                 </div>
 
-                <div className="flex flex-1 flex-col p-5">
+                <div className="flex flex-1 flex-col p-4 sm:p-5 min-w-0">
                   <Link
                     to={`/dashboard/events/${ev._id}`}
-                    className="text-base font-semibold text-slate-900 hover:text-indigo-600 dark:text-white line-clamp-1"
+                    title={ev.name}
+                    className="block py-1 text-base font-semibold text-slate-900 hover:text-indigo-600 dark:text-white truncate"
                   >
                     {ev.name}
                   </Link>
-                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                  <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300">
                     {formatDate(ev.date)} &bull; {ev.startTime}–{ev.endTime} UTC &bull;{' '}
                     <span className="capitalize">{ev.mode}</span>
                   </p>
 
-                  <div className="mt-4 flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
-                    <Users className="h-4 w-4 text-slate-400" />
+                  <div className="mt-3 flex items-center gap-2 text-xs text-slate-700 dark:text-slate-200">
+                    <Users className="h-4 w-4 text-slate-500 dark:text-slate-300" />
                     <span>
                       <strong>{ev.registrationCount}</strong> / {ev.maxRegistrations} registered
                     </span>
                   </div>
 
-                  <div className="mt-auto pt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 dark:border-slate-800">
+                  <div className="mt-auto pt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 dark:border-slate-800">
                     <div className="flex items-center gap-1">
                       {ev.status === 'published' && !ev.isTakenDown && (
                         <>
@@ -196,7 +198,8 @@ export function EventsListPage() {
                             to={`/event/${ev.slug}`}
                             target="_blank"
                             rel="noreferrer"
-                            className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-indigo-600 dark:hover:bg-slate-800"
+                            aria-label={`Open public page for ${ev.name}`}
+                            className="inline-flex min-h-[40px] min-w-[40px] sm:min-h-[34px] sm:min-w-[34px] items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 hover:text-indigo-600 dark:text-slate-300 dark:hover:bg-slate-800"
                             title="View public page"
                           >
                             <ExternalLink className="h-4 w-4" />
@@ -204,7 +207,8 @@ export function EventsListPage() {
                           <button
                             type="button"
                             onClick={() => handleCopyLink(ev.slug)}
-                            className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-indigo-600 dark:hover:bg-slate-800"
+                            aria-label={`Copy public link for ${ev.name}`}
+                            className="inline-flex min-h-[40px] min-w-[40px] sm:min-h-[34px] sm:min-w-[34px] items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 hover:text-indigo-600 dark:text-slate-300 dark:hover:bg-slate-800"
                             title="Copy public link"
                           >
                             <Copy className="h-4 w-4" />

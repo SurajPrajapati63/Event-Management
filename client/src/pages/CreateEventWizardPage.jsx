@@ -199,7 +199,7 @@ export function CreateEventWizardPage() {
         )}
       </div>
 
-      <Card>
+      <Card className="sticky top-0 z-10">
         <Stepper
           steps={STEPS}
           currentStep={step}

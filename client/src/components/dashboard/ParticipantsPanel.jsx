@@ -150,31 +150,35 @@ export function ParticipantsPanel({ eventId, tickets = [] }) {
   return (
     <div className="space-y-4">
       <Card>
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div className="grid flex-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
-            <div className="relative lg:col-span-2">
-              <label className="mb-1 block text-xs font-medium text-slate-500">Search</label>
+        <div className="space-y-3">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="relative">
+              <label className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-300">
+                Search
+              </label>
               <div className="relative">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
                 <input
                   type="search"
                   value={searchInput}
                   onChange={(e) => setSearchInput(e.target.value)}
                   placeholder="Name, email, phone, EVT-..."
-                  className="w-full rounded-xl border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm dark:border-slate-700 dark:bg-slate-900"
+                  className="min-h-[44px] sm:min-h-[40px] w-full rounded-xl border border-slate-300 bg-white py-2 pl-9 pr-3 text-base sm:text-sm text-slate-900 placeholder:text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-400"
                 />
               </div>
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-500">Ticket</label>
+              <label className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-300">
+                Ticket Category
+              </label>
               <select
                 value={ticketCategory}
                 onChange={(e) => {
                   setTicketCategory(e.target.value);
                   setPage(1);
                 }}
-                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
+                className="min-h-[44px] sm:min-h-[40px] w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-base sm:text-sm dark:border-slate-700 dark:bg-slate-900"
               >
                 <option value="">All Tickets</option>
                 {tickets.map((t) => (
@@ -186,27 +190,31 @@ export function ParticipantsPanel({ eventId, tickets = [] }) {
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-500">Status</label>
+              <label className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-300">
+                Status
+              </label>
               <select
                 value={status}
                 onChange={(e) => {
                   setStatus(e.target.value);
                   setPage(1);
                 }}
-                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
+                className="min-h-[44px] sm:min-h-[40px] w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-base sm:text-sm dark:border-slate-700 dark:bg-slate-900"
               >
-                <option value="">All</option>
+                <option value="">All Statuses</option>
                 <option value="confirmed">Confirmed</option>
                 <option value="cancelled">Cancelled</option>
               </select>
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-500">Sort</label>
+              <label className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-300">
+                Sort
+              </label>
               <select
                 value={sort}
                 onChange={(e) => setSort(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
+                className="min-h-[44px] sm:min-h-[40px] w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-base sm:text-sm dark:border-slate-700 dark:bg-slate-900"
               >
                 <option value="newest">Newest First</option>
                 <option value="oldest">Oldest First</option>
@@ -216,28 +224,31 @@ export function ParticipantsPanel({ eventId, tickets = [] }) {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <input
-              type="date"
-              aria-label="From date"
-              value={dateFrom}
-              onChange={(e) => {
-                setDateFrom(e.target.value);
-                setPage(1);
-              }}
-              className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-900"
-            />
-            <span className="text-xs text-slate-400">to</span>
-            <input
-              type="date"
-              aria-label="To date"
-              value={dateTo}
-              onChange={(e) => {
-                setDateTo(e.target.value);
-                setPage(1);
-              }}
-              className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-900"
-            />
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-slate-100 dark:border-slate-800">
+            <div className="flex flex-wrap items-center gap-2">
+              <input
+                type="date"
+                aria-label="From date"
+                value={dateFrom}
+                onChange={(e) => {
+                  setDateFrom(e.target.value);
+                  setPage(1);
+                }}
+                className="min-h-[40px] rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-900"
+              />
+              <span className="text-xs text-slate-600 dark:text-slate-300">to</span>
+              <input
+                type="date"
+                aria-label="To date"
+                value={dateTo}
+                onChange={(e) => {
+                  setDateTo(e.target.value);
+                  setPage(1);
+                }}
+                className="min-h-[40px] rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-900"
+              />
+            </div>
+
             <a href={exportUrl} download>
               <Button variant="outline" size="sm">
                 <Download className="h-4 w-4" />

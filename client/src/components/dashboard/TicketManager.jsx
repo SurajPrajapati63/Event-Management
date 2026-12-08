@@ -209,7 +209,7 @@ export function TicketManager({ eventId, maxRegistrations, onCapacityChange }) {
                     disabled={index === 0}
                     onClick={() => moveTicket(index, -1)}
                     aria-label="Move up"
-                    className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 disabled:opacity-30 dark:hover:bg-slate-800"
+                    className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 disabled:opacity-30 dark:text-slate-300 dark:hover:bg-slate-800"
                   >
                     <ArrowUp className="h-4 w-4" />
                   </button>
@@ -218,7 +218,7 @@ export function TicketManager({ eventId, maxRegistrations, onCapacityChange }) {
                     disabled={index === tickets.length - 1}
                     onClick={() => moveTicket(index, 1)}
                     aria-label="Move down"
-                    className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 disabled:opacity-30 dark:hover:bg-slate-800"
+                    className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 disabled:opacity-30 dark:text-slate-300 dark:hover:bg-slate-800"
                   >
                     <ArrowDown className="h-4 w-4" />
                   </button>
