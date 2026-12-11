@@ -212,6 +212,7 @@ Published sample event: `http://localhost:5173/event/tech-summit-2026`
 - **Tenant Isolation**: `ownership` middleware checks `event.organization === req.user.id` and responds with `404` (not `403`) on mismatch so unowned event IDs cannot be enumerated.
 - **XSS & Formula Injection**: All text inputs are sanitized with `sanitize-html`; React renders escaped text without unsanitized `dangerouslySetInnerHTML`; CSV cells starting with `=`, `+`, `-`, `@`, tab, or CR are prefixed with `'`.
 - **Upload Safety**: Images are buffered in memory, verified against JPEG/PNG/WebP/GIF **magic bytes**, capped at 2 MB (logo) / 5 MB (banner), and saved under UUID filenames.
+- **Netlify (frontend)**: The root `netlify.toml` sets the base directory to `client`, runs `npm run build`, and publishes `dist` (therefore `client/dist`). It also rewrites client-side routes to `index.html` for React Router. Set the Netlify environment variable `VITE_API_URL` to the deployed backend URL ending in `/api/v1`; do not use the local-development value from `client/.env.example`. The backend must allow the Netlify site origin for credentialed API requests.
 - **Cross-Origin Deployment (Vercel + Render/Railway)**:
   - Host API on Render/Railway (`NODE_ENV=production`, `CLIENT_URL=https://your-app.vercel.app`, `COOKIE_SAMESITE=none`, `STORAGE_DRIVER=cloudinary`).
   - Host client on Vercel (`VITE_API_URL=https://your-api.onrender.com/api/v1`).
