@@ -10,7 +10,7 @@ const envSchema = z
     CLIENT_URL: z.string().url().default('http://localhost:5173'),
     MONGO_URI: z.string().optional(),
     JWT_SECRET: z.string().min(16, 'JWT_SECRET must be at least 16 characters'),
-    JWT_EXPIRES_IN: z.string().default('7d'),
+    JWT_EXPIRES_IN: z.string().default('30d'),
     COOKIE_SAMESITE: z.enum(['lax', 'strict', 'none']).default('lax'),
 
     STORAGE_DRIVER: z.enum(['local', 'cloudinary']).default('local'),

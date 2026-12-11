@@ -1,10 +1,12 @@
 import { MongoMemoryServer } from 'mongodb-memory-server';
+import jwt from 'jsonwebtoken';
 import mongoose from 'mongoose';
 import request from 'supertest';
 
 process.env.NODE_ENV = 'test';
 process.env.JWT_SECRET = 'eventhub-jest-supertest-secret-key-2026';
 process.env.CLIENT_URL = 'http://localhost:5173';
+process.env.JWT_EXPIRES_IN = '30d';
 process.env.STORAGE_DRIVER = 'local';
 
 const { createApp } = await import('../src/app.js');
@@ -59,6 +61,11 @@ describe('EventHub API Integration & Concurrency Tests', () => {
     expect(signupA.body.data.organization.email).toBe('alpha@example.com');
     expect(signupA.body.data.organization.passwordHash).toBeUndefined();
     orgACookie = signupA.headers['set-cookie'];
+    const authCookie = orgACookie.find((cookie) => cookie.startsWith('accessToken='));
+    expect(authCookie).toContain('Max-Age=2592000');
+    const token = authCookie.split(';', 1)[0].slice('accessToken='.length);
+    const decodedToken = jwt.decode(token);
+    expect(decodedToken.exp - decodedToken.iat).toBe(30 * 24 * 60 * 60);
     orgAId = signupA.body.data.organization.id;
 
     // Duplicate email -> 409

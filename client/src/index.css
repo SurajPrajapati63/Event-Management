@@ -25,6 +25,10 @@
   padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
 }
 
+body > iframe[title='Powered by Netlify'][srcdoc] {
+  display: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
